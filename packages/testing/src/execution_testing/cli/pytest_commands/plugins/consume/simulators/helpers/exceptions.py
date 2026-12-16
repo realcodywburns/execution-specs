@@ -13,6 +13,9 @@ from execution_testing.client_clis.clis.ethereumjs import (
 from execution_testing.client_clis.clis.ethrex import (
     EthrexExceptionMapper,
 )
+from execution_testing.client_clis.clis.fukuii import (
+    FukuiiExceptionMapper,
+)
 from execution_testing.client_clis.clis.geth import GethExceptionMapper
 from execution_testing.client_clis.clis.nethermind import (
     NethermindExceptionMapper,
@@ -114,4 +117,5 @@ EXCEPTION_MAPPERS: Dict[str, ExceptionMapper] = {
     "nimbus": NimbusExceptionMapper(),
     "ethereumjs": EthereumJSExceptionMapper(),
     "ethrex": EthrexExceptionMapper(),
+    "fukuii": FukuiiExceptionMapper(),
 }
