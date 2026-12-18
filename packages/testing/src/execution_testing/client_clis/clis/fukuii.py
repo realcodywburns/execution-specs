@@ -70,6 +70,12 @@ class FukuiiExceptionMapper(ExceptionMapper):
         TransactionException.TYPE_3_TX_INVALID_BLOB_VERSIONED_HASH: (
             "TYPE_3_TX_INVALID_BLOB_VERSIONED_HASH: "
         ),
+        TransactionException.TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED: (
+            "TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED: "
+        ),
+        TransactionException.TYPE_3_TX_WITH_FULL_BLOBS: (
+            "TYPE_3_TX_WITH_FULL_BLOBS: "
+        ),
         TransactionException.TYPE_4_EMPTY_AUTHORIZATION_LIST: (
             "TYPE_4_EMPTY_AUTHORIZATION_LIST: "
         ),
@@ -121,7 +127,8 @@ class FukuiiExceptionMapper(ExceptionMapper):
         # Before and after Amsterdam: the second form is EIP-8037's
         # execution or state gas reservation against the block.
         TransactionException.GAS_ALLOWANCE_EXCEEDED: (
-            r"GAS_LIMIT_EXCEEDS_BLOCK_GAS_LIMIT: |GAS_ALLOWANCE_EXCEEDED: "
+            r"GAS_LIMIT_EXCEEDS_BLOCK_GAS_LIMIT: |"
+            r"(?<![A-Z_])GAS_ALLOWANCE_EXCEEDED: "
         ),
         # A blob or set-code transaction without a `to` fails to decode:
         # the payload's transaction list does not say which type it was.

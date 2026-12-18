@@ -16,6 +16,16 @@ from execution_testing.exceptions import (
 # a consume-engine run, each with the exception the fixture expected.
 MESSAGES: List[Tuple[str, ExceptionBase]] = [
     (
+        "TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED: blob gas used 1310720 "
+        "exceeds maximum allowance 1179648",
+        TransactionException.TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED,
+    ),
+    (
+        "invalid transaction 0: TYPE_3_TX_WITH_FULL_BLOBS: unexpected blob "
+        "sidecar (network form) in a payload transaction",
+        TransactionException.TYPE_3_TX_WITH_FULL_BLOBS,
+    ),
+    (
         "NONCE_MISMATCH_TOO_LOW: Got tx nonce 4 but sender in mpt is: 5",
         TransactionException.NONCE_MISMATCH_TOO_LOW,
     ),
@@ -213,6 +223,11 @@ def test_message_maps_to_expected(
         (
             "Block has invalid gas used, expected 75000 but got 90000",
             TransactionException.TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED,
+        ),
+        (
+            "TYPE_3_TX_MAX_BLOB_GAS_ALLOWANCE_EXCEEDED: blob gas used 917504 "
+            "exceeds maximum allowance 786432",
+            TransactionException.GAS_ALLOWANCE_EXCEEDED,
         ),
     ],
 )
